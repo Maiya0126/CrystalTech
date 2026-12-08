@@ -53,7 +53,7 @@
     <equippedAngleOffset>-65</equippedAngleOffset>
     <graphicData>
       <onGroundRandomRotateAngle>35</onGroundRandomRotateAngle>
-      <texPath>Things/Item/Equipment/WeaponMelee/LongSword</texPath>
+      <texPath>Things/Item/Weapons/CrystalLongSword</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>Transparent</shaderType>
       <drawSize>0.8</drawSize>
@@ -173,7 +173,7 @@
     <equippedAngleOffset>-25</equippedAngleOffset>
     <graphicData>
       <onGroundRandomRotateAngle>35</onGroundRandomRotateAngle>
-      <texPath>Things/Item/Equipment/WeaponMelee/Spear</texPath>
+      <texPath>Things/Item/Weapons/CrystalSpear</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>Transparent</shaderType>
       <drawSize>0.8</drawSize>
@@ -289,7 +289,7 @@
     <equipmentType>Primary</equipmentType>
     <graphicData>
       <onGroundRandomRotateAngle>35</onGroundRandomRotateAngle>
-      <texPath>Things/Item/Equipment/WeaponRanged/BowGreat</texPath>
+      <texPath>Things/Item/Weapons/CrystalGreatBow</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>Transparent</shaderType>
       <drawSize>0.8</drawSize>
@@ -379,11 +379,11 @@
       <texPath>Things/Item/Weapons/CrystalAcupointNeedle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>Transparent</shaderType>
-      <drawSize>0.8</drawSize>
+      <drawSize>0.6</drawSize>
     </graphicData>
     <generateCommonality>0</generateCommonality>
     <generateAllowChance>0</generateAllowChance>
-    <uiIconScale>0.9</uiIconScale>
+    <uiIconScale>1.1</uiIconScale>
     <techLevel>Spacer</techLevel>
     <costList>
       <CrystalMaterial>3</CrystalMaterial>
@@ -397,7 +397,7 @@
       <Beauty>5</Beauty>
       <Flammability>0</Flammability>
     </statBases>
-    <equippedAngleOffset>-45</equippedAngleOffset>
+    <equippedAngleOffset>-10</equippedAngleOffset>
     <tools>
       <li>
         <label>handle</label>
@@ -464,7 +464,7 @@
     </thingCategories>
     <graphicData>
       <onGroundRandomRotateAngle>35</onGroundRandomRotateAngle>
-      <texPath>Things/Pawn/Humanlike/Apparel/ShieldBelt/ShieldBelt</texPath>
+      <texPath>Things/Item/CrystalShield</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>Transparent</shaderType>
       <drawSize>0.8</drawSize>
@@ -501,6 +501,31 @@
     <comps>
       <li Class="CompProperties_Shield">
         <blocksRangedWeapons>false</blocksRangedWeapons>
+      </li>
+      <li Class="CrystalTech.CompProperties_CrystalShieldDrawer">
+        <drawSize>(1.0,1.0)</drawSize>
+        <draftedDrawData>
+          <graphicPath>Things/Pawn/Humanlike/Apparel/CrystalShield/CrystalShield</graphicPath>
+          <offsetNorth>(-0.2,-0.2,-0.09)</offsetNorth>
+          <offsetSouth>(0.2,0.2,-0.15)</offsetSouth>
+          <offsetEast>(0.2,-0.2,-0.2)</offsetEast>
+          <offsetWest>(-0.2,0.2,-0.15)</offsetWest>
+          <angleNorth>0</angleNorth>
+          <angleEast>0</angleEast>
+          <angleSouth>0</angleSouth>
+          <angleWest>0</angleWest>
+        </draftedDrawData>
+        <backDrawData>
+          <graphicPath>Things/Pawn/Humanlike/Apparel/CrystalShield/CrystalShieldUnarm</graphicPath>
+          <offsetNorth>(0,0.2,-0.2)</offsetNorth>
+          <offsetSouth>(0,-0.2,-0.09)</offsetSouth>
+          <offsetEast>(-0.15,0.05,-0.07)</offsetEast>
+          <offsetWest>(0.15,-0.2,-0.07)</offsetWest>
+          <angleNorth>0</angleNorth>
+          <angleEast>15</angleEast>
+          <angleSouth>0</angleSouth>
+          <angleWest>-15</angleWest>
+        </backDrawData>
       </li>
       <li Class="CompProperties_Glower">
         <glowRadius>2</glowRadius>
