@@ -522,7 +522,7 @@
           <graphicPath>Things/Pawn/Humanlike/Apparel/CrystalShield/CrystalShield</graphicPath>
           <offsetNorth>(-0.2,-0.2,-0.09)</offsetNorth>
           <offsetSouth>(0.2,0.2,-0.15)</offsetSouth>
-          <offsetEast>(0.2,-0.2,-0.2)</offsetEast>
+          <offsetEast>(0.1,-0.2,-0.12)</offsetEast>
           <offsetWest>(-0.2,0.2,-0.15)</offsetWest>
           <angleNorth>0</angleNorth>
           <angleEast>0</angleEast>
