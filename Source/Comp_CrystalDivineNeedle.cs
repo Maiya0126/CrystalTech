@@ -73,7 +73,8 @@ namespace CrystalTech
                     }
                     Job job = JobMaker.MakeJob(CrystalTechDefOf.CrystalAcupunctureJob, targetPawn);
                     holder.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-                }
+                },
+                Order = 10f
             };
             yield return cmd;
         }

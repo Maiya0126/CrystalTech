@@ -15,10 +15,10 @@
   <CrystalTech_AcupunctureCured>{0}的透晶针灸疗程结束，治愈了{1}项伤病。</CrystalTech_AcupunctureCured>
   <CrystalTech_AcupunctureCommandLabel>透晶针灸</CrystalTech_AcupunctureCommandLabel>
   <CrystalTech_AcupunctureCommandDesc>令持有者走到一名非敌对目标身旁施针。施针过程不造成任何伤害、麻痹或流血；结束后目标进入透晶针灸疗程，缓慢恢复并最终治愈大多数疾病、伤口与失血，疗程期间还会减轻疼痛、安定心境。</CrystalTech_AcupunctureCommandDesc>
-  <CrystalTech_ResonanceLoadLabel>装载透晶材料</CrystalTech_ResonanceLoadLabel>
-  <CrystalTech_ResonanceLoadDesc>让佩戴者从地图上的透晶材料堆搬取材料装入谐振核心（上限{0}）。核心每个游戏日消耗{1}份透晶材料维持谐振；储能不足时会自动从佩戴者背包扣除，背包也没有时谐振将中断。</CrystalTech_ResonanceLoadDesc>
-  <CrystalTech_ResonanceGizmoLabel>透晶谐振核心</CrystalTech_ResonanceGizmoLabel>
-  <CrystalTech_ResonanceGizmoTip>核心储能。每日消耗{0}份透晶材料，储能不足时自动从佩戴者背包扣除；上限{1}。</CrystalTech_ResonanceGizmoTip>
+  <CrystalTech_ResonanceGaugeTitle>透晶燃料槽</CrystalTech_ResonanceGaugeTitle>
+  <CrystalTech_ResonanceGaugeTip>当前储能{0}/{1}，每日消耗{2}份透晶材料维持谐振，储能不足时自动从佩戴者背包扣除。拖动进度条可设置自动装载上限（当前{3}）：开启时穿戴者会自动把地图上的透晶材料补到此上限。</CrystalTech_ResonanceGaugeTip>
+  <CrystalTech_ResonanceToggleLabel>谐振核心开关</CrystalTech_ResonanceToggleLabel>
+  <CrystalTech_ResonanceToggleDesc>关闭后谐振中断，也不再去拾取材料；开启后储能足够（至少{1}份）时会自动恢复谐振，穿戴者会自动拾取透晶材料补到燃料槽设定的上限（当前上限{0}）。</CrystalTech_ResonanceToggleDesc>
   <CrystalTech_ResonanceCoreLoaded>{0}将{1}份透晶材料装入谐振核心（{2}/{3}）。</CrystalTech_ResonanceCoreLoaded>
   <CrystalTech_ResonanceCoreDepleted>{0}的透晶谐振核心材料耗尽，谐振状态已中断。</CrystalTech_ResonanceCoreDepleted>
 

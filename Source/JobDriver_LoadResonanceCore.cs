@@ -8,6 +8,7 @@ namespace CrystalTech
 {
     /// <summary>
     /// 从地图上的透晶材料堆搬取材料，装入佩戴者身上的透晶谐振核心。
+    /// 每次装载量受自动装载上限限制（不会超过燃料槽设定的目标值）。
     /// </summary>
     public class JobDriver_LoadResonanceCore : JobDriver
     {
@@ -15,15 +16,21 @@ namespace CrystalTech
 
         private Thing Material => job.targetA.Thing;
 
+        private static int MaxLoadable(Comp_CrystalResonanceCore core)
+        {
+            int remainingToTarget = core.AutoLoadTarget - core.StoredMaterial;
+            return Mathf.Min(core.RemainingCapacity, remainingToTarget);
+        }
+
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
             Comp_CrystalResonanceCore core = Comp_CrystalResonanceCore.FindCore(pawn);
             Thing material = Material;
-            if (core == null || material == null || material.Destroyed || core.RemainingCapacity <= 0)
+            if (core == null || !core.Enabled || material == null || material.Destroyed)
             {
                 return false;
             }
-            int canTake = Mathf.Min(core.RemainingCapacity, material.stackCount);
+            int canTake = Mathf.Min(MaxLoadable(core), material.stackCount);
             if (canTake <= 0)
             {
                 return false;
@@ -43,7 +50,7 @@ namespace CrystalTech
             this.FailOn(delegate
             {
                 Comp_CrystalResonanceCore core = Comp_CrystalResonanceCore.FindCore(pawn);
-                return core == null || core.RemainingCapacity <= 0;
+                return core == null || !core.NeedsAutoLoad || MaxLoadable(core) <= 0;
             });
 
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
@@ -70,7 +77,7 @@ namespace CrystalTech
                 {
                     return;
                 }
-                int take = core.LoadFromStack(material, core.RemainingCapacity);
+                int take = core.LoadFromStack(material, MaxLoadable(core));
                 if (take > 0)
                 {
                     Messages.Message(

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 透晶谐振核心：自动搬运透晶材料装入核心 -->
+  <WorkGiverDef>
+    <defName>CrystalTech_LoadResonanceCore</defName>
+    <label>load resonance cores</label>
+    <giverClass>CrystalTech.WorkGiver_CrystalResonanceLoad</giverClass>
+    <workType>Hauling</workType>
+    <verb>load</verb>
+    <gerund>loading</gerund>
+    <priorityInType>135</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

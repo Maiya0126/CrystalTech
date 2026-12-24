@@ -127,7 +127,7 @@
     <isBad>false</isBad>
     <initialSeverity>1</initialSeverity>
     <maxSeverity>1</maxSeverity>
-    <defaultLabelColor>(0.55,0.75,1)</defaultLabelColor>
+    <defaultLabelColor>(0.35,0.88,1)</defaultLabelColor>
     <stages>
       <li>
         <painOffset>-0.18</painOffset>

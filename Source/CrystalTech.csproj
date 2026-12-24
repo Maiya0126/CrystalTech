@@ -70,6 +70,7 @@
         <MakeDir Directories="$(ModOutputDir)\Defs\ThoughtDefs" />
         <MakeDir Directories="$(ModOutputDir)\Defs\RecipeDefs" />
         <MakeDir Directories="$(ModOutputDir)\Defs\JobDefs" />
+        <MakeDir Directories="$(ModOutputDir)\Defs\WorkGiverDefs" />
         <MakeDir Directories="$(ModOutputDir)\Textures\Things\Item" />
         <MakeDir Directories="$(ModOutputDir)\Textures\UI\Commands" />
         <MakeDir Directories="$(ModOutputDir)\Textures\Things\Building\Furniture" />
@@ -115,6 +116,7 @@
         <Copy SourceFiles="..\Defs\ThoughtDefs\Thoughts_Transparency.xml" DestinationFiles="$(ModOutputDir)\Defs\ThoughtDefs\Thoughts_Transparency.xml" />
         <Copy SourceFiles="..\Defs\RecipeDefs\Recipes_Crystal.xml" DestinationFiles="$(ModOutputDir)\Defs\RecipeDefs\Recipes_Crystal.xml" />
         <Copy SourceFiles="..\Defs\JobDefs\Jobs_Crystal.xml" DestinationFiles="$(ModOutputDir)\Defs\JobDefs\Jobs_Crystal.xml" />
+        <Copy SourceFiles="..\Defs\WorkGiverDefs\WorkGivers_Crystal.xml" DestinationFiles="$(ModOutputDir)\Defs\WorkGiverDefs\WorkGivers_Crystal.xml" />
         
         <Copy SourceFiles="..\Textures\Things\Item\CrystalMaterial.png" DestinationFiles="$(ModOutputDir)\Textures\Things\Item\CrystalMaterial.png" Condition="Exists('..\Textures\Things\Item\CrystalMaterial.png')" />
         <Copy SourceFiles="..\Textures\Things\Item\CrystalContactLens.png" DestinationFiles="$(ModOutputDir)\Textures\Things\Item\CrystalContactLens.png" Condition="Exists('..\Textures\Things\Item\CrystalContactLens.png')" />
@@ -125,6 +127,7 @@
         <Copy SourceFiles="..\Textures\Things\Item\CrystalResonanceCore.png" DestinationFiles="$(ModOutputDir)\Textures\Things\Item\CrystalResonanceCore.png" Condition="Exists('..\Textures\Things\Item\CrystalResonanceCore.png')" />
         <Copy SourceFiles="..\Textures\UI\Commands\CrystalAcupuncture.png" DestinationFiles="$(ModOutputDir)\Textures\UI\Commands\CrystalAcupuncture.png" Condition="Exists('..\Textures\UI\Commands\CrystalAcupuncture.png')" />
         <Copy SourceFiles="..\Textures\UI\Commands\CrystalLoadMaterial.png" DestinationFiles="$(ModOutputDir)\Textures\UI\Commands\CrystalLoadMaterial.png" Condition="Exists('..\Textures\UI\Commands\CrystalLoadMaterial.png')" />
+        <Copy SourceFiles="..\Textures\UI\Commands\CrystalLoadMaterialOff.png" DestinationFiles="$(ModOutputDir)\Textures\UI\Commands\CrystalLoadMaterialOff.png" Condition="Exists('..\Textures\UI\Commands\CrystalLoadMaterialOff.png')" />
         <Copy SourceFiles="..\Textures\Things\Building\Furniture\TransparentCeilingLamp.png" DestinationFiles="$(ModOutputDir)\Textures\Things\Building\Furniture\TransparentCeilingLamp.png" Condition="Exists('..\Textures\Things\Building\Furniture\TransparentCeilingLamp.png')" />
         <Copy SourceFiles="..\Textures\Things\Item\Weapons\CrystalAcupointNeedle.png" DestinationFiles="$(ModOutputDir)\Textures\Things\Item\Weapons\CrystalAcupointNeedle.png" Condition="Exists('..\Textures\Things\Item\Weapons\CrystalAcupointNeedle.png')" />
         <Copy SourceFiles="..\Textures\Things\Building\CrystalRoof.png" DestinationFiles="$(ModOutputDir)\Textures\Things\Building\CrystalRoof.png" Condition="Exists('..\Textures\Things\Building\CrystalRoof.png')" />

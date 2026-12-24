@@ -30,6 +30,8 @@ namespace CrystalTech
 
         private int storedMaterial;
         private int ticksSinceConsumption;
+        private bool enabled = true;
+        private int autoLoadTarget = -1;
 
         public CompProperties_CrystalResonanceCore Props => (CompProperties_CrystalResonanceCore)props;
 
@@ -43,11 +45,37 @@ namespace CrystalTech
 
         public int RemainingCapacity => Mathf.Max(0, Props.maxStored - storedMaterial);
 
+        public bool Enabled => enabled;
+
+        public int AutoLoadTarget => Mathf.Clamp(autoLoadTarget < 0 ? Props.maxStored : autoLoadTarget, 0, Props.maxStored);
+
+        public bool NeedsAutoLoad => enabled && StoredMaterial < AutoLoadTarget;
+
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Values.Look(ref storedMaterial, "storedMaterial", 0);
             Scribe_Values.Look(ref ticksSinceConsumption, "ticksSinceConsumption", 0);
+            Scribe_Values.Look(ref enabled, "enabled", true);
+            Scribe_Values.Look(ref autoLoadTarget, "autoLoadTarget", -1);
+        }
+
+        public void SetEnabled(bool value)
+        {
+            if (enabled == value)
+            {
+                return;
+            }
+            enabled = value;
+            if (!enabled)
+            {
+                RemoveResonanceHediff(Wearer);
+            }
+        }
+
+        public void SetAutoLoadTarget(int value)
+        {
+            autoLoadTarget = Mathf.Clamp(value, 0, Props.maxStored);
         }
 
         public override void CompTick()
@@ -60,6 +88,11 @@ namespace CrystalTech
             }
             if (!wearer.IsHashIntervalTick(TickInterval))
             {
+                return;
+            }
+            if (!enabled)
+            {
+                RemoveResonanceHediff(wearer);
                 return;
             }
 
@@ -295,101 +328,78 @@ namespace CrystalTech
                 yield break;
             }
 
-            yield return new Gizmo_ResonanceCoreStatus
-            {
-                core = this
-            };
+            yield return new Gizmo_ResonanceFuelLevel(this);
 
-            if (storedMaterial < Props.maxStored)
+            yield return new Command_Toggle
             {
-                yield return new Command_Target
+                defaultLabel = "CrystalTech_ResonanceToggleLabel".Translate(),
+                defaultDesc = "CrystalTech_ResonanceToggleDesc".Translate(AutoLoadTarget, Props.dailyConsumption),
+                icon = ContentFinder<Texture2D>.Get(enabled ? "UI/Commands/CrystalLoadMaterial" : "UI/Commands/CrystalLoadMaterialOff"),
+                isActive = () => enabled,
+                toggleAction = delegate
                 {
-                    defaultLabel = "CrystalTech_ResonanceLoadLabel".Translate(),
-                    defaultDesc = "CrystalTech_ResonanceLoadDesc".Translate(Props.maxStored, Props.dailyConsumption),
-                    icon = ContentFinder<Texture2D>.Get("UI/Commands/CrystalLoadMaterial"),
-                    targetingParams = new TargetingParameters
-                    {
-                        canTargetPawns = false,
-                        canTargetAnimals = false,
-                        canTargetHumans = false,
-                        canTargetMechs = false,
-                        canTargetBuildings = false,
-                        canTargetItems = true,
-                        mapObjectTargetsMustBeAutoAttackable = false,
-                        canTargetLocations = false,
-                        canTargetSelf = false,
-                        canTargetFires = false,
-                        canTargetPlants = false,
-                        canTargetEntities = false,
-                        validator = delegate (TargetInfo t)
-                        {
-                            Thing thing = t.Thing;
-                            return thing != null
-                                && thing.Spawned
-                                && thing.def == CrystalTechDefOf.CrystalMaterial
-                                && thing.Map == wearer.Map
-                                && !thing.IsForbidden(wearer);
-                        }
-                    },
-                    action = delegate (LocalTargetInfo target)
-                    {
-                        Thing thing = target.Thing;
-                        if (thing == null)
-                        {
-                            return;
-                        }
-                        Job job = JobMaker.MakeJob(CrystalTechDefOf.CrystalLoadCoreJob, thing);
-                        wearer.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-                    }
-                };
-            }
+                    SetEnabled(!enabled);
+                },
+                defaultIconColor = enabled ? Color.white : new Color(0.55f, 0.6f, 0.65f, 0.85f),
+                Order = 10.1f
+            };
         }
     }
 
-    /// <summary>谐振核心储能消耗条（仿原版 Gizmo_EnergyShieldStatus）。</summary>
-    [StaticConstructorOnStartup]
-    public class Gizmo_ResonanceCoreStatus : Gizmo
+    /// <summary>谐振核心燃料槽（仿原版 Gizmo_SetFuelLevel）：显示当前储能并可拖动设置自动装载上限。</summary>
+    public class Gizmo_ResonanceFuelLevel : Gizmo_Slider
     {
-        public Comp_CrystalResonanceCore core;
+        private readonly Comp_CrystalResonanceCore core;
+        private static bool draggingBar;
 
-        private static readonly Texture2D FullBarTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.35f, 0.6f, 0.95f));
-        private static readonly Texture2D EmptyBarTex = SolidColorMaterials.NewSolidColorTexture(Color.clear);
-
-        public Gizmo_ResonanceCoreStatus()
+        public Gizmo_ResonanceFuelLevel(Comp_CrystalResonanceCore core)
         {
-            Order = -100f;
+            this.core = core;
         }
 
-        public override float GetWidth(float maxWidth)
+        protected override float Target
         {
-            return 140f;
-        }
-
-        public override GizmoResult GizmoOnGUI(Vector2 topLeft, float maxWidth, GizmoRenderParms parms)
-        {
-            if (core == null)
+            get
             {
-                return new GizmoResult(GizmoState.Clear);
+                return core.MaxStored > 0 ? (float)core.AutoLoadTarget / core.MaxStored : 0f;
             }
-            Rect rect = new Rect(topLeft.x, topLeft.y, GetWidth(maxWidth), 75f);
-            Rect inner = rect.ContractedBy(6f);
-            Widgets.DrawWindowBackground(rect);
+            set
+            {
+                core.SetAutoLoadTarget(Mathf.RoundToInt(value * core.MaxStored));
+            }
+        }
 
-            Rect labelRect = inner;
-            labelRect.height = inner.height / 2f;
-            Text.Font = GameFont.Tiny;
-            Widgets.Label(labelRect, "CrystalTech_ResonanceGizmoLabel".Translate());
+        protected override float ValuePercent => core.MaxStored > 0 ? (float)core.StoredMaterial / core.MaxStored : 0f;
 
-            Rect barRect = inner;
-            barRect.yMin = inner.y + inner.height / 2f;
-            float fillPercent = core.MaxStored > 0 ? (float)core.StoredMaterial / core.MaxStored : 0f;
-            Widgets.FillableBar(barRect, Mathf.Clamp01(fillPercent), FullBarTex, EmptyBarTex, doBorder: false);
-            Text.Font = GameFont.Small;
-            Text.Anchor = TextAnchor.MiddleCenter;
-            Widgets.Label(barRect, core.StoredMaterial + " / " + core.MaxStored);
-            Text.Anchor = TextAnchor.UpperLeft;
-            TooltipHandler.TipRegion(inner, "CrystalTech_ResonanceGizmoTip".Translate(core.DailyConsumption, core.MaxStored));
-            return new GizmoResult(GizmoState.Clear);
+        protected override string Title => "CrystalTech_ResonanceGaugeTitle".Translate();
+
+        protected override bool IsDraggable => true;
+
+        protected override string BarLabel => core.StoredMaterial + " / " + core.MaxStored;
+
+        protected override bool DraggingBar
+        {
+            get
+            {
+                return draggingBar;
+            }
+            set
+            {
+                draggingBar = value;
+            }
+        }
+
+        protected override int Increments => Mathf.Max(1, core.MaxStored);
+
+        protected override Color BarColor => new Color(0.3f, 0.7f, 0.95f);
+
+        protected override Color BarHighlightColor => new Color(0.42f, 0.82f, 1f);
+
+        protected override Color BarDragColor => new Color(0.55f, 0.95f, 1f);
+
+        protected override string GetTooltip()
+        {
+            return "CrystalTech_ResonanceGaugeTip".Translate(core.StoredMaterial, core.MaxStored, core.AutoLoadTarget, core.DailyConsumption);
         }
     }
 }
