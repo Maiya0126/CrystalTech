@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
+  <!-- 自定义服饰层：透晶谐振核心（不占腰带/颈部，不显示在身） -->
+  <ApparelLayerDef>
+    <defName>UtilityCore</defName>
+    <label>utility core</label>
+    <drawOrder>10</drawOrder>
+  </ApparelLayerDef>
+
   <!-- 透晶隐形眼镜 -->
   <ThingDef ParentName="ApparelMakeableBase">
     <defName>Apparel_CrystalContactLens</defName>
@@ -349,6 +356,79 @@
     </tradeTags>
     <researchPrerequisites>
       <li>CrystalTech</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- 透晶谐振核心 -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>Apparel_CrystalResonanceCore</defName>
+    <stuffCategories Inherit="False" />
+    <label>trans-crystal resonance core</label>
+    <description>A walnut-sized crystal core that hums when worn close to the body. It does not show on the wearer. Fed with trans-crystal material, it projects a resonance field that weaves crystal energy through the wearer's meridians: wounds heal faster, immunity and bleeding resistance rise, pain is suppressed and the mind stays calm, at the cost of a faster metabolism and appetite. Consumes 2 trans-crystal material per day; holds up to 30 in reserve. When the reserve runs out it draws from the wearer's pack, and when nothing is left the resonance fades.</description>
+    <techLevel>Spacer</techLevel>
+    <generateCommonality>0</generateCommonality>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Things/Item/CrystalResonanceCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Mass>0.2</Mass>
+      <MarketValue>5000</MarketValue>
+      <WorkToMake>30000</WorkToMake>
+      <Beauty>8</Beauty>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+      </bodyPartGroups>
+      <layers>
+        <li>UtilityCore</li>
+      </layers>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <tags Inherit="False" />
+    </apparel>
+    <comps>
+      <li Class="CrystalTech.CompProperties_CrystalResonanceCore">
+        <maxStored>30</maxStored>
+        <dailyConsumption>2</dailyConsumption>
+        <hediff>CrystalResonanceCoreHediff</hediff>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(160,200,255,0)</glowColor>
+      </li>
+    </comps>
+    <costList>
+      <CrystalMaterial>15</CrystalMaterial>
+      <ComponentSpacer>3</ComponentSpacer>
+      <Gold>20</Gold>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>9</Crafting>
+      </skillRequirements>
+      <displayPriority>450</displayPriority>
+    </recipeMaker>
+    <tradeTags Inherit="False">
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <researchPrerequisites>
+      <li>CrystalReinforced</li>
     </researchPrerequisites>
   </ThingDef>
 

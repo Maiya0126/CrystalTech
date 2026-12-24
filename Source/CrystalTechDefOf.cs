@@ -10,6 +10,12 @@ namespace CrystalTech
         public static HediffDef CrystalNeedleParalysis;
         public static HediffDef CrystalAcupuncture;
         public static HediffDef CrystalHemorrhage;
+        public static HediffDef CrystalResonanceCoreHediff;
+
+        public static ThingDef CrystalMaterial;
+
+        public static JobDef CrystalAcupunctureJob;
+        public static JobDef CrystalLoadCoreJob;
 
         static CrystalTechDefOf()
         {

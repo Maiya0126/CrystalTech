@@ -16,4 +16,7 @@
   <Apparel_CrystalTelescope.label>透晶望远镜</Apparel_CrystalTelescope.label>
   <Apparel_CrystalTelescope.description>用透晶材料制成的精密单筒望远镜，佩戴在腰部，大幅增强远程瞄准精度。</Apparel_CrystalTelescope.description>
 
+  <Apparel_CrystalResonanceCore.label>透晶谐振核心</Apparel_CrystalResonanceCore.label>
+  <Apparel_CrystalResonanceCore.description>一枚核桃大小的晶质核心，贴近身体时会发出细微嗡鸣，佩戴时不会显现在身上。以透晶材料供能，它将谐振场导入佩戴者的周身经络：伤口加速愈合、免疫与抗出血能力提升、疼痛被压制、心境更沉静，代价是新陈代谢加快、更容易饥饿。每个游戏日消耗2份透晶材料，核心内最多预装30份；储能耗尽时自动从佩戴者背包扣除，背包也没有时谐振中断。</Apparel_CrystalResonanceCore.description>
+
 </LanguageData>

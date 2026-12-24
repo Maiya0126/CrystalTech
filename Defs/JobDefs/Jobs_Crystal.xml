@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 透晶神针：针灸治疗 -->
+  <JobDef>
+    <defName>CrystalAcupunctureJob</defName>
+    <label>acupuncture</label>
+    <driverClass>CrystalTech.JobDriver_Acupuncture</driverClass>
+    <reportString>acupuncturing TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <!-- 透晶谐振核心：装载透晶材料 -->
+  <JobDef>
+    <defName>CrystalLoadCoreJob</defName>
+    <label>loading resonance core</label>
+    <driverClass>CrystalTech.JobDriver_LoadResonanceCore</driverClass>
+    <reportString>loading crystal material into the resonance core.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+</Defs>

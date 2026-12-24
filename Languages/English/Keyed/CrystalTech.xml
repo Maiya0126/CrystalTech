@@ -13,6 +13,14 @@
   <CrystalTech_DetectorTriggered>Crystal detector has detected an invisible creature!</CrystalTech_DetectorTriggered>
   <CrystalTech_CloakedDetected>Invisible creature detected</CrystalTech_CloakedDetected>
   <CrystalTech_AcupunctureCured>{0}'s crystal acupuncture session is complete. {1} health conditions cured.</CrystalTech_AcupunctureCured>
+  <CrystalTech_AcupunctureCommandLabel>crystal acupuncture</CrystalTech_AcupunctureCommandLabel>
+  <CrystalTech_AcupunctureCommandDesc>Send the wielder to perform acupuncture on a non-hostile target. The procedure deals no damage, paralysis or bleeding; once complete, the target enters a crystal acupuncture session that slowly restores health and cures most diseases, wounds and blood loss, while easing pain and steadying the mind.</CrystalTech_AcupunctureCommandDesc>
+  <CrystalTech_ResonanceLoadLabel>Load crystal material</CrystalTech_ResonanceLoadLabel>
+  <CrystalTech_ResonanceLoadDesc>Have the wearer haul crystal material from a stack on the map into the resonance core (capacity {0}). The core consumes {1} crystal material per day to sustain resonance; when its reserve runs low it draws from the wearer's pack, and when nothing is left resonance ends.</CrystalTech_ResonanceLoadDesc>
+  <CrystalTech_ResonanceGizmoLabel>trans-crystal resonance core</CrystalTech_ResonanceGizmoLabel>
+  <CrystalTech_ResonanceGizmoTip>Core reserve. Consumes {0} crystal material per day, drawing from the wearer's pack when the reserve runs low. Capacity {1}.</CrystalTech_ResonanceGizmoTip>
+  <CrystalTech_ResonanceCoreLoaded>{0} loaded {1} crystal material into the resonance core ({2}/{3}).</CrystalTech_ResonanceCoreLoaded>
+  <CrystalTech_ResonanceCoreDepleted>{0}'s trans-crystal resonance core has run out of crystal material. Resonance has ended.</CrystalTech_ResonanceCoreDepleted>
 
   <!-- Drop pod narrative -->
   <CrystalTech_StartDropLabel>Echo of a fallen crystal</CrystalTech_StartDropLabel>
@@ -22,9 +30,9 @@
   <CrystalTech_RewardAdvancedLabel>Crystal resonance: advanced gifts</CrystalTech_RewardAdvancedLabel>
   <CrystalTech_RewardAdvancedText>Advanced crystal research is complete - the secrets of crystal lattice circuits and solar film are yours. The mother crystal hums again, and a pod delivers samples of the new technology: a crystal shield, goggles, and contact lenses.\n\nThe shield stops incoming arrows - while letting its wearer fire back through it.</CrystalTech_RewardAdvancedText>
   <CrystalTech_RewardReinforcedLabel>Crystal resonance: final gifts</CrystalTech_RewardReinforcedLabel>
-  <CrystalTech_RewardReinforcedText>The final step of crystal reinforcement is done - the lattice densification process is perfected. The mother crystal gives one last, long hum, and a heavier pod lands with a full set of trans-crystal samples: weapons, shield, and every accessory.\n\nThe crystal source's final acknowledgment of a colony that has mastered trans-crystal.</CrystalTech_RewardReinforcedText>
+  <CrystalTech_RewardReinforcedText>The final step of crystal reinforcement is done - the lattice densification process is perfected. The mother crystal gives one last, long hum, and a heavier pod lands with a full set of trans-crystal samples: weapons, shield, every accessory, and a trans-crystal resonance core still humming softly.\n\nThe crystal source's final acknowledgment of a colony that has mastered trans-crystal.</CrystalTech_RewardReinforcedText>
   <CrystalTech_RewardTechOldSaveText>The crystal tech research archive has been reconciled. Sensing the colony's mastery, the mother-crystal shards call down a late-arriving pod with sample weapons: longsword, spear, greatbow, and the divine needle.</CrystalTech_RewardTechOldSaveText>
   <CrystalTech_RewardAdvancedOldSaveText>The advanced crystal research archive has been reconciled. The mother crystal hums, delivering samples of the new technology: crystal shield, goggles, and contact lenses.</CrystalTech_RewardAdvancedOldSaveText>
-  <CrystalTech_RewardReinforcedOldSaveText>The reinforced crystal research archive has been reconciled. With a final hum, a full set of trans-crystal samples lands - weapons, shield, and every accessory. The crystal source's final acknowledgment.</CrystalTech_RewardReinforcedOldSaveText>
+  <CrystalTech_RewardReinforcedOldSaveText>The reinforced crystal research archive has been reconciled. With a final hum, a full set of trans-crystal samples lands: weapons, shield, every accessory and a trans-crystal resonance core. The crystal source's final acknowledgment.</CrystalTech_RewardReinforcedOldSaveText>
 
 </LanguageData>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <CrystalAcupunctureJob.label>透晶针灸</CrystalAcupunctureJob.label>
+  <CrystalAcupunctureJob.reportString>正在为TargetA施针。</CrystalAcupunctureJob.reportString>
+
+  <CrystalLoadCoreJob.label>装载谐振核心</CrystalLoadCoreJob.label>
+  <CrystalLoadCoreJob.reportString>正在将透晶材料装入谐振核心。</CrystalLoadCoreJob.reportString>
+
+</LanguageData>

@@ -80,6 +80,10 @@
       <li>
         <regeneration>40</regeneration>
         <naturalHealingFactor>2.0</naturalHealingFactor>
+        <painOffset>-0.2</painOffset>
+        <statFactors>
+          <MentalBreakThreshold>0.85</MentalBreakThreshold>
+        </statFactors>
         <statOffsets>
           <ImmunityGainSpeed>0.3</ImmunityGainSpeed>
         </statOffsets>
@@ -110,6 +114,57 @@
       <li Class="HediffCompProperties_Disappears">
         <disappearsAfterTicks>180000</disappearsAfterTicks>
         <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 透晶谐振核心：激活后的增益状态（脱装备或能源耗尽时移除） -->
+  <HediffDef>
+    <defName>CrystalResonanceCoreHediff</defName>
+    <label>crystal resonance</label>
+    <description>Resonance core is feeding trans-crystal energy into the body's meridians: wounds heal faster, immunity and bleeding resistance improve, pain is suppressed and the mind grows calm. The price is a faster metabolism and a greater appetite.\nThis state depends on the core's trans-crystal material supply; when the supply runs out, the resonance fades.</description>
+    <hediffClass>CrystalTech.Hediff_ResonanceCore</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <defaultLabelColor>(0.55,0.75,1)</defaultLabelColor>
+    <stages>
+      <li>
+        <painOffset>-0.18</painOffset>
+        <hungerRateFactorOffset>0.5</hungerRateFactorOffset>
+        <totalBleedFactor>0.5</totalBleedFactor>
+        <statFactors>
+          <InjuryHealingFactor>1.8</InjuryHealingFactor>
+          <ImmunityGainSpeed>1.2</ImmunityGainSpeed>
+          <RestFallRateFactor>0.9</RestFallRateFactor>
+          <JoyFallRateFactor>0.8</JoyFallRateFactor>
+          <Flammability>0</Flammability>
+        </statFactors>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.18</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <ArmorRating_Sharp>0.28</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.28</ArmorRating_Blunt>
+          <ArmorRating_Heat>0.28</ArmorRating_Heat>
+          <MeleeDodgeChance>8</MeleeDodgeChance>
+          <MechBandwidth>28</MechBandwidth>
+          <ComfyTemperatureMin>-26</ComfyTemperatureMin>
+          <ComfyTemperatureMax>26</ComfyTemperatureMax>
+          <ToxicEnvironmentResistance>0.58</ToxicEnvironmentResistance>
+          <ToxicResistance>0.58</ToxicResistance>
+          <VacuumResistance>0.58</VacuumResistance>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_RemoveIfApparelDropped"/>
+      <li Class="HediffCompProperties_ThoughtSetter">
+        <thought>CrystalResonanceMood</thought>
+        <moodOffset>8</moodOffset>
       </li>
     </comps>
   </HediffDef>

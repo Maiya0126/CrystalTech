@@ -90,7 +90,8 @@ namespace CrystalTech
                 DropReward(map, "CrystalTech_RewardReinforcedLabel", "CrystalTech_RewardReinforcedText",
                     new string[] { "CrystalLongSword", "CrystalSpear", "CrystalGreatBow", "CrystalDivineNeedle",
                                    "Apparel_CrystalShield", "Apparel_CrystalGoggles", "Apparel_CrystalContactLens",
-                                   "Apparel_CrystalMagnifier", "Apparel_CrystalAmulet", "Apparel_CrystalTelescope" });
+                                   "Apparel_CrystalMagnifier", "Apparel_CrystalAmulet", "Apparel_CrystalTelescope",
+                                   "Apparel_CrystalResonanceCore" });
             }
         }
 
@@ -144,7 +145,8 @@ namespace CrystalTech
                     DropReward(map, "CrystalTech_RewardReinforcedLabel", "CrystalTech_RewardReinforcedOldSaveText",
                         new string[] { "CrystalLongSword", "CrystalSpear", "CrystalGreatBow", "CrystalDivineNeedle",
                                        "Apparel_CrystalShield", "Apparel_CrystalGoggles", "Apparel_CrystalContactLens",
-                                       "Apparel_CrystalMagnifier", "Apparel_CrystalAmulet", "Apparel_CrystalTelescope" });
+                                       "Apparel_CrystalMagnifier", "Apparel_CrystalAmulet", "Apparel_CrystalTelescope",
+                                       "Apparel_CrystalResonanceCore" });
                 }
             }
         }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <CrystalAcupunctureJob.label>crystal acupuncture</CrystalAcupunctureJob.label>
+  <CrystalAcupunctureJob.reportString>acupuncturing TargetA.</CrystalAcupunctureJob.reportString>
+
+  <CrystalLoadCoreJob.label>loading resonance core</CrystalLoadCoreJob.label>
+  <CrystalLoadCoreJob.reportString>loading crystal material into the resonance core.</CrystalLoadCoreJob.reportString>
+
+</LanguageData>

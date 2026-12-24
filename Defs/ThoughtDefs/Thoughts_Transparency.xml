@@ -66,4 +66,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>CrystalResonanceMood</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>crystal resonance</label>
+        <description>The resonance core hums softly in tune with my body, keeping me calm and clear-headed.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

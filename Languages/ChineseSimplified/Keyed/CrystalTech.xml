@@ -13,6 +13,14 @@
   <CrystalTech_DetectorTriggered>透晶探测器检测到隐形生物！</CrystalTech_DetectorTriggered>
   <CrystalTech_CloakedDetected>检测到隐形生物</CrystalTech_CloakedDetected>
   <CrystalTech_AcupunctureCured>{0}的透晶针灸疗程结束，治愈了{1}项伤病。</CrystalTech_AcupunctureCured>
+  <CrystalTech_AcupunctureCommandLabel>透晶针灸</CrystalTech_AcupunctureCommandLabel>
+  <CrystalTech_AcupunctureCommandDesc>令持有者走到一名非敌对目标身旁施针。施针过程不造成任何伤害、麻痹或流血；结束后目标进入透晶针灸疗程，缓慢恢复并最终治愈大多数疾病、伤口与失血，疗程期间还会减轻疼痛、安定心境。</CrystalTech_AcupunctureCommandDesc>
+  <CrystalTech_ResonanceLoadLabel>装载透晶材料</CrystalTech_ResonanceLoadLabel>
+  <CrystalTech_ResonanceLoadDesc>让佩戴者从地图上的透晶材料堆搬取材料装入谐振核心（上限{0}）。核心每个游戏日消耗{1}份透晶材料维持谐振；储能不足时会自动从佩戴者背包扣除，背包也没有时谐振将中断。</CrystalTech_ResonanceLoadDesc>
+  <CrystalTech_ResonanceGizmoLabel>透晶谐振核心</CrystalTech_ResonanceGizmoLabel>
+  <CrystalTech_ResonanceGizmoTip>核心储能。每日消耗{0}份透晶材料，储能不足时自动从佩戴者背包扣除；上限{1}。</CrystalTech_ResonanceGizmoTip>
+  <CrystalTech_ResonanceCoreLoaded>{0}将{1}份透晶材料装入谐振核心（{2}/{3}）。</CrystalTech_ResonanceCoreLoaded>
+  <CrystalTech_ResonanceCoreDepleted>{0}的透晶谐振核心材料耗尽，谐振状态已中断。</CrystalTech_ResonanceCoreDepleted>
 
   <!-- 空投叙事 -->
   <CrystalTech_StartDropLabel>陨晶坠落的回响</CrystalTech_StartDropLabel>
@@ -22,9 +30,9 @@
   <CrystalTech_RewardAdvancedLabel>晶源同鸣：进阶馈赠</CrystalTech_RewardAdvancedLabel>
   <CrystalTech_RewardAdvancedText>透晶进阶研究完成，晶格电路与太阳薄膜的秘密已被掌握。母晶再次嗡鸣，一个晶质舱体破空而降，送来了运用新技术的样器：透晶盾、护目镜与隐形眼镜。\n\n盾可以挡下射来的箭矢，而里面的人却能开火还击。</CrystalTech_RewardAdvancedText>
   <CrystalTech_RewardReinforcedLabel>晶源同鸣：终章馈赠</CrystalTech_RewardReinforcedLabel>
-  <CrystalTech_RewardReinforcedText>透晶强化的最后一道工序完成，晶格致密化的工艺已臻圆满。母晶发出了最后一声嗡鸣——这一次，坠落的舱体格外沉重，透晶的全套样器整齐排列其中：武器、盾与全部饰品。\n\n这批样器品质精良，是晶源对这个殖民地掌握透晶之力的最终认可。</CrystalTech_RewardReinforcedText>
+  <CrystalTech_RewardReinforcedText>透晶强化的最后一道工序完成，晶格致密化的工艺已臻圆满。母晶发出了最后一声嗡鸣——这一次，坠落的舱体格外沉重，透晶的全套样器整齐排列其中：武器、盾、全部饰品，还有一枚仍在低鸣的透晶谐振核心。\n\n这批样器品质精良，是晶源对这个殖民地掌握透晶之力的最终认可。</CrystalTech_RewardReinforcedText>
   <CrystalTech_RewardTechOldSaveText>透晶科技的研究档案补全归档。母晶碎块感应到殖民地已掌握透晶之力，一个迟到的晶质舱体从天而降，送来了透晶武器的样器：长剑、长矛、大弓与神针。</CrystalTech_RewardTechOldSaveText>
   <CrystalTech_RewardAdvancedOldSaveText>透晶进阶的研究档案补全归档。母晶嗡鸣，晶质舱体破空而降，送来了运用新技术的样器：透晶盾、护目镜与隐形眼镜。</CrystalTech_RewardAdvancedOldSaveText>
-  <CrystalTech_RewardReinforcedOldSaveText>透晶强化的研究档案补全归档。母晶最后一声嗡鸣，全套透晶样器随晶质舱体坠地——武器、盾与全部饰品，是晶源的最终认可。</CrystalTech_RewardReinforcedOldSaveText>
+  <CrystalTech_RewardReinforcedOldSaveText>透晶强化的研究档案补全归档。母晶最后一声嗡鸣，全套透晶样器随晶质舱体坠地：武器、盾、全部饰品与透晶谐振核心，是晶源的最终认可。</CrystalTech_RewardReinforcedOldSaveText>
 
 </LanguageData>

@@ -8,4 +8,6 @@
   <CrystalAcupuncture.description>透晶针灸之力沿着经络流转，加速恢复。针灸结束时，大多数疾病、伤口和失血将被治愈。慢性病、义体植入和永久疤痕不在其列。</CrystalAcupuncture.description>
   <CrystalHemorrhage.label>透晶血崩</CrystalHemorrhage.label>
   <CrystalHemorrhage.description>神针一击震开了血脉，透晶共鸣之下血液不断流失，直到共鸣消散。它不会直接致命，但会让受害者严重虚弱。</CrystalHemorrhage.description>
+  <CrystalResonanceCoreHediff.label>透晶谐振</CrystalResonanceCoreHediff.label>
+  <CrystalResonanceCoreHediff.description>谐振核心正将透晶能量导入周身经络：伤口加速愈合，免疫与抗出血能力提升，疼痛被压制，心境也更沉静。代价是新陈代谢加快，更容易饥饿。\n此状态依赖核心的透晶材料供给，材料耗尽时状态将消失。</CrystalResonanceCoreHediff.description>
 </LanguageData>

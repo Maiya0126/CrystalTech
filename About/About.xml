@@ -20,15 +20,15 @@
 		- [b]通透感心情[/b] - 透晶房间心情加成; [b]温室加成[/b] - 植物生长+10%
 		- [b]完全防火[/b]; [b]成就系统[/b] - 25/50/100座里程碑心情
 		- [b]MOD设置[/b] - 透明度/心情/透光/产量开关
-		- [b]透晶装备[/b] - 5饰品+盾,兼容外星种族(HAR); [b]反隐形检测[/b](需Anomaly)
+		- [b]透晶装备[/b] - 5饰品+盾+谐振核心,兼容外星种族(HAR); [b]反隐形检测[/b](需Anomaly)
 		
 		[b]普通透晶系列(研究:透晶科技)[/b]
 		白色微光 / 透光,防火,气密,抗真空
 		- 透晶墙/门/栅栏/栅栏门/通风口
 		- 小桌/大桌/餐椅/扶手椅/单人床/双人床/架子/小架子/掩体/装备架(需Odyssey)/3种雕塑
 		
-		[b]透晶武器:[/b] 长剑/长矛/大弓/神针(命中麻醉,友军再生,敌军失血)
-		[b]透晶装备:[/b] 隐形眼镜/护目镜/放大镜/护身符/望远镜/透晶盾
+		[b]透晶武器:[/b] 长剑/长矛/大弓/神针(命中麻醉,针灸治疗,友军再生,敌军失血)
+		[b]透晶装备:[/b] 隐形眼镜/护目镜/放大镜/护身符/望远镜/透晶盾/谐振核心(消耗透晶材料维持的全能增益)
 		
 		其他: 涂层地板/落地窗/桥
 		
@@ -60,13 +60,13 @@
 		- [b]Transparency Mood[/b] - Mood bonus in crystal rooms; [b]Greenhouse Bonus[/b] - +10% plant growth
 		- [b]Fully Fireproof[/b]; [b]Achievement System[/b] - Milestone moods at 25/50/100 buildings
 		- [b]Mod Settings[/b] - Opacity slider, toggles, yield multiplier
-		- [b]Crystal Equipment[/b] - 5 accessories + shield, HAR compatible; [b]Anti-Stealth Detection[/b] (Anomaly DLC)
+		- [b]Crystal Equipment[/b] - 5 accessories + shield + resonance core, HAR compatible; [b]Anti-Stealth Detection[/b] (Anomaly DLC)
 		
 		[b]Basic Series[/b] (Research: Crystal Tech) - White glow, transparent, fireproof, airtight
 		- Wall/Door/Fence/Fence Gate/Vent/Tables/Chairs/Beds/Shelves/Barricade/Sculptures/Outfit Stand(Odyssey DLC)
 		
-		[b]Crystal Weapons:[/b] Longsword/Spear/Greatbow/Divine Needle(anesthetize on hit)
-		[b]Crystal Equipment:[/b] Contact Lens/Goggles/Magnifier/Amulet/Telescope/Crystal Shield
+		[b]Crystal Weapons:[/b] Longsword/Spear/Greatbow/Divine Needle(anesthetize on hit, acupuncture treatment)
+		[b]Crystal Equipment:[/b] Contact Lens/Goggles/Magnifier/Amulet/Telescope/Crystal Shield/Resonance Core(crystal-fed all-round buff)
 		Other: Coating Floor, Floor Window, Bridge
 		
 		[b]Advanced Series[/b] (Research: Crystal Advanced) - Blue glow, self-powering, anti-stealth(r15)
