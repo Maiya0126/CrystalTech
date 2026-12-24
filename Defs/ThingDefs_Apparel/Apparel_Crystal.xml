@@ -362,6 +362,7 @@
   <!-- 透晶谐振核心 -->
   <ThingDef ParentName="ApparelMakeableBase">
     <defName>Apparel_CrystalResonanceCore</defName>
+    <tickerType>Normal</tickerType>
     <stuffCategories Inherit="False" />
     <label>trans-crystal resonance core</label>
     <description>A walnut-sized crystal core that hums when worn close to the body. It does not show on the wearer. Fed with trans-crystal material, it projects a resonance field that weaves crystal energy through the wearer's meridians: wounds heal faster, immunity and bleeding resistance rise, pain is suppressed and the mind stays calm, at the cost of a faster metabolism and appetite. Consumes 2 trans-crystal material per day; holds up to 30 in reserve. When the reserve runs out it draws from the wearer's pack, and when nothing is left the resonance fades.</description>
