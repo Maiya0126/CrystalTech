@@ -164,7 +164,7 @@
       <li Class="HediffCompProperties_RemoveIfApparelDropped"/>
       <li Class="HediffCompProperties_ThoughtSetter">
         <thought>CrystalResonanceMood</thought>
-        <moodOffset>8</moodOffset>
+        <moodOffset>0</moodOffset>
       </li>
     </comps>
   </HediffDef>

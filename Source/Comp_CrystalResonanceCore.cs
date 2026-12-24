@@ -26,6 +26,7 @@ namespace CrystalTech
     public class Comp_CrystalResonanceCore : ThingComp
     {
         private const int TicksPerDay = 60000;
+        private const int TickInterval = 60;
 
         private int storedMaterial;
         private int ticksSinceConsumption;
@@ -57,6 +58,10 @@ namespace CrystalTech
             {
                 return;
             }
+            if (!wearer.IsHashIntervalTick(TickInterval))
+            {
+                return;
+            }
 
             Hediff existing = wearer.health.hediffSet.GetFirstHediffOfDef(Props.hediff);
             int total = storedMaterial + CountBackpackMaterial(wearer);
@@ -76,7 +81,7 @@ namespace CrystalTech
                 DoActivationEffect(wearer);
             }
 
-            ticksSinceConsumption++;
+            ticksSinceConsumption += TickInterval;
             if (ticksSinceConsumption >= TicksPerDay)
             {
                 ticksSinceConsumption -= TicksPerDay;
@@ -310,6 +315,7 @@ namespace CrystalTech
                         canTargetMechs = false,
                         canTargetBuildings = false,
                         canTargetItems = true,
+                        mapObjectTargetsMustBeAutoAttackable = false,
                         canTargetLocations = false,
                         canTargetSelf = false,
                         canTargetFires = false,
