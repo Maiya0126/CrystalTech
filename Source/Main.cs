@@ -15,6 +15,7 @@ namespace CrystalTech
         public bool enableAntiStealth = true;
         public bool enableItemGlow = true;
         public bool enableWallGlow = true;
+        public bool enableWallPower = true;
         public bool enableFurnitureGlow = true;
 
         public override void ExposeData()
@@ -27,6 +28,7 @@ namespace CrystalTech
             Scribe_Values.Look(ref enableAntiStealth, "enableAntiStealth", true);
             Scribe_Values.Look(ref enableItemGlow, "enableItemGlow", true);
             Scribe_Values.Look(ref enableWallGlow, "enableWallGlow", true);
+            Scribe_Values.Look(ref enableWallPower, "enableWallPower", true);
             Scribe_Values.Look(ref enableFurnitureGlow, "enableFurnitureGlow", true);
         }
     }
@@ -86,6 +88,7 @@ namespace CrystalTech
 
             listing.Gap(12f);
             listing.CheckboxLabeled("CrystalTech_SettingAntiStealth".Translate(), ref Settings.enableAntiStealth);
+            listing.CheckboxLabeled("CrystalTech_SettingWallPower".Translate(), ref Settings.enableWallPower);
             listing.CheckboxLabeled("CrystalTech_SettingWallGlow".Translate(), ref Settings.enableWallGlow);
             listing.CheckboxLabeled("CrystalTech_SettingFurnitureGlow".Translate(), ref Settings.enableFurnitureGlow);
             listing.CheckboxLabeled("CrystalTech_SettingItemGlow".Translate(), ref Settings.enableItemGlow);

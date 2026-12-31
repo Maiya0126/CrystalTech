@@ -11,6 +11,7 @@ namespace CrystalTech
             get
             {
                 if (!parent.Spawned) return 0f;
+                if (Main.Settings != null && !Main.Settings.enableWallPower) return 0f;
 
                 float skyGlow = parent.Map.skyManager.CurSkyGlow;
                 float lightFactor = Mathf.Lerp(0f, 1f, skyGlow);

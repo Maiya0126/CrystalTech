@@ -55,11 +55,27 @@ namespace CrystalTech
             "Apparel_CrystalAmulet", "Apparel_CrystalTelescope", "Apparel_CrystalShield", "CrystalMaterial"
         };
 
+        private static readonly HashSet<string> TransparentWallNameSet = new HashSet<string>();
+        private static readonly HashSet<string> CrystalApparelNameSet = new HashSet<string>();
+        private static readonly HashSet<string> CrystalFurnitureNameSet = new HashSet<string>();
+        private static readonly HashSet<string> CrystalItemNameSet = new HashSet<string>();
+        private static readonly HashSet<string> BasicTransparentNameSet = new HashSet<string>();
+        private static readonly HashSet<string> AdvancedTransparentNameSet = new HashSet<string>();
+        private static readonly HashSet<string> ReinforcedTransparentNameSet = new HashSet<string>();
+
         static CrystalTechCore()
         {
             TransparentWallDefNames.AddRange(BasicTransparentDefNames);
             TransparentWallDefNames.AddRange(AdvancedTransparentDefNames);
             TransparentWallDefNames.AddRange(ReinforcedTransparentDefNames);
+
+            TransparentWallNameSet.UnionWith(TransparentWallDefNames);
+            CrystalApparelNameSet.UnionWith(CrystalApparelDefNames);
+            CrystalFurnitureNameSet.UnionWith(CrystalFurnitureDefNames);
+            CrystalItemNameSet.UnionWith(CrystalItemDefNames);
+            BasicTransparentNameSet.UnionWith(BasicTransparentDefNames);
+            AdvancedTransparentNameSet.UnionWith(AdvancedTransparentDefNames);
+            ReinforcedTransparentNameSet.UnionWith(ReinforcedTransparentDefNames);
 
             Log.Message("[Crystal Tech] Initialized");
         }
@@ -74,29 +90,34 @@ namespace CrystalTech
         public static bool IsTransparentWall(ThingDef def)
         {
             if (def == null) return false;
-            return TransparentWallDefNames.Contains(def.defName);
+            return TransparentWallNameSet.Contains(def.defName);
         }
 
         public static bool IsCrystalApparel(ThingDef def)
         {
-            return def != null && CrystalApparelDefNames.Contains(def.defName);
+            return def != null && CrystalApparelNameSet.Contains(def.defName);
         }
 
         public static bool IsCrystalFurniture(ThingDef def)
         {
-            return def != null && CrystalFurnitureDefNames.Contains(def.defName);
+            return def != null && CrystalFurnitureNameSet.Contains(def.defName);
+        }
+
+        public static bool IsCrystalItem(ThingDef def)
+        {
+            return def != null && CrystalItemNameSet.Contains(def.defName);
         }
 
         public static bool HasCrystalItemEquipped(Pawn pawn)
         {
             if (pawn == null) return false;
-            if (pawn.equipment?.Primary != null && CrystalItemDefNames.Contains(pawn.equipment.Primary.def.defName))
+            if (pawn.equipment?.Primary != null && CrystalItemNameSet.Contains(pawn.equipment.Primary.def.defName))
                 return true;
             if (pawn.apparel != null)
             {
                 foreach (var apparel in pawn.apparel.WornApparel)
                 {
-                    if (CrystalItemDefNames.Contains(apparel.def.defName))
+                    if (CrystalItemNameSet.Contains(apparel.def.defName))
                         return true;
                 }
             }
@@ -126,48 +147,56 @@ namespace CrystalTech
 
         public static Color GetTintColor(ThingDef def)
         {
-            if (CrystalItemDefNames.Contains(def.defName))
+            if (CrystalItemNameSet.Contains(def.defName))
                 return new Color(1f, 1f, 1f, 0.6f);
             float a = Alpha;
-            if (BasicTransparentDefNames.Contains(def.defName))
+            if (BasicTransparentNameSet.Contains(def.defName))
                 return new Color(1f, 1f, 1f, a);
-            if (AdvancedTransparentDefNames.Contains(def.defName))
+            if (AdvancedTransparentNameSet.Contains(def.defName))
                 return new Color(0.75f, 0.85f, 1f, a);
-            if (ReinforcedTransparentDefNames.Contains(def.defName))
+            if (ReinforcedTransparentNameSet.Contains(def.defName))
                 return new Color(1f, 0.85f, 0.6f, a);
             return new Color(1f, 1f, 1f, a);
         }
 
         public static float GetGlowBoost(ThingDef def)
         {
-            if (BasicTransparentDefNames.Contains(def.defName))
+            if (BasicTransparentNameSet.Contains(def.defName))
                 return 0.9f;
-            if (AdvancedTransparentDefNames.Contains(def.defName))
+            if (AdvancedTransparentNameSet.Contains(def.defName))
                 return 0.85f;
-            if (ReinforcedTransparentDefNames.Contains(def.defName))
+            if (ReinforcedTransparentNameSet.Contains(def.defName))
                 return 0.75f;
             return 0.9f;
         }
 
-        public static bool RoomHasTransparentWalls(Room room)
+        private struct RoomTransparencyInfo
         {
-            if (room == null || !room.ProperRoom) return false;
-            foreach (var district in room.Districts)
-            {
-                foreach (var region in district.Regions)
-                {
-                    foreach (var thing in region.ListerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
-                    {
-                        if (IsTransparentWall(thing.def)) return true;
-                    }
-                }
-            }
-            return false;
+            public int tick;
+            public bool hasTransparent;
+            public float ratio;
         }
 
-        public static float GetTransparentWallRatio(Room room)
+        private const int RoomCacheDurationTicks = 250;
+        private static readonly Dictionary<long, RoomTransparencyInfo> RoomCache = new Dictionary<long, RoomTransparencyInfo>();
+
+        private static bool TryGetRoomTransparency(Room room, out RoomTransparencyInfo info)
         {
-            if (room == null || !room.ProperRoom) return 0f;
+            info = default;
+            if (room == null || !room.ProperRoom || room.Map == null) return false;
+            long key = ((long)room.Map.uniqueID << 32) ^ (uint)room.ID;
+            int now = Find.TickManager.TicksGame;
+            if (RoomCache.TryGetValue(key, out RoomTransparencyInfo cached))
+            {
+                int age = now - cached.tick;
+                if (age >= 0 && age < RoomCacheDurationTicks)
+                {
+                    info = cached;
+                    return true;
+                }
+            }
+
+            bool hasTransparent = false;
             int transparentCount = 0;
             int totalWallCount = 0;
             foreach (var district in room.Districts)
@@ -176,19 +205,39 @@ namespace CrystalTech
                 {
                     foreach (var thing in region.ListerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
                     {
+                        bool isTransparent = IsTransparentWall(thing.def);
+                        if (isTransparent) hasTransparent = true;
                         if (thing.def.IsBuildingArtificial && thing.def.building != null)
                         {
                             if (thing.def.building.isWall == true || thing.def.passability == Traversability.Impassable)
                             {
                                 totalWallCount++;
-                                if (IsTransparentWall(thing.def)) transparentCount++;
+                                if (isTransparent) transparentCount++;
                             }
                         }
                     }
                 }
             }
-            if (totalWallCount == 0) return 0f;
-            return (float)transparentCount / totalWallCount;
+
+            info = new RoomTransparencyInfo
+            {
+                tick = now,
+                hasTransparent = hasTransparent,
+                ratio = totalWallCount == 0 ? 0f : (float)transparentCount / totalWallCount
+            };
+            if (RoomCache.Count > 4096) RoomCache.Clear();
+            RoomCache[key] = info;
+            return true;
+        }
+
+        public static bool RoomHasTransparentWalls(Room room)
+        {
+            return TryGetRoomTransparency(room, out RoomTransparencyInfo info) && info.hasTransparent;
+        }
+
+        public static float GetTransparentWallRatio(Room room)
+        {
+            return TryGetRoomTransparency(room, out RoomTransparencyInfo info) ? info.ratio : 0f;
         }
 
         // For Wear patch - bypass PawnCanWear during crystal apparel wear
@@ -229,7 +278,7 @@ namespace CrystalTech
             foreach (var thing in map.listerThings.AllThings)
             {
                 if (thing?.def == null) continue;
-                bool isCrystal = IsTransparentWall(thing.def) || IsCrystalFurniture(thing.def) || CrystalItemDefNames.Contains(thing.def.defName);
+                bool isCrystal = IsTransparentWall(thing.def) || IsCrystalFurniture(thing.def) || IsCrystalItem(thing.def);
                 if (!isCrystal) continue;
                 var glower = thing.TryGetComp<CompGlower>();
                 if (glower != null)
@@ -262,7 +311,7 @@ namespace CrystalTech
                 __result = false;
                 return;
             }
-            bool isCrystalItem = CrystalTechCore.CrystalItemDefNames.Contains(def.defName);
+            bool isCrystalItem = CrystalTechCore.IsCrystalItem(def);
             if (!Main.Settings.enableItemGlow && isCrystalItem)
             {
                 __result = false;
@@ -287,23 +336,15 @@ namespace CrystalTech
     [HarmonyPatch(typeof(Need_Outdoors), "NeedInterval")]
     public static class Need_Outdoors_CabinFeverPatch
     {
+        private static readonly System.Reflection.FieldInfo NeedPawnField = AccessTools.Field(typeof(Need), "pawn");
+
         static void Postfix(Need_Outdoors __instance)
         {
-            Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+            Pawn pawn = NeedPawnField.GetValue(__instance) as Pawn;
             if (pawn == null || !pawn.Spawned) return;
             Room room = pawn.GetRoom();
             if (room == null || room.PsychologicallyOutdoors) return;
-            bool inCrystalRoom = false;
-            foreach (var cell in room.Cells)
-            {
-                var edifice = cell.GetEdifice(pawn.Map);
-                if (edifice != null && CrystalTechCore.IsTransparentWall(edifice.def))
-                {
-                    inCrystalRoom = true;
-                    break;
-                }
-            }
-            if (!inCrystalRoom) return;
+            if (!CrystalTechCore.RoomHasTransparentWalls(room)) return;
             float cur = __instance.CurLevel;
             if (cur < 0.6f)
             {
@@ -374,10 +415,22 @@ namespace CrystalTech
     [HarmonyPatch(typeof(GlowGrid), "GroundGlowAt")]
     public static class GlowGrid_GroundGlowAt_TransparentPatch
     {
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GlowGrid, Map> MapCache =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<GlowGrid, Map>();
+        private static readonly System.Reflection.FieldInfo GridMapField = AccessTools.Field(typeof(GlowGrid), "map");
+
+        private static Map GetGridMap(GlowGrid grid)
+        {
+            if (MapCache.TryGetValue(grid, out Map cached)) return cached;
+            Map map = GridMapField?.GetValue(grid) as Map;
+            if (map != null) MapCache.Add(grid, map);
+            return map;
+        }
+
         static void Postfix(GlowGrid __instance, IntVec3 c, ref float __result)
         {
             if (Main.Settings != null && !Main.Settings.enableLightTransmission) return;
-            Map map = Traverse.Create(__instance).Field("map").GetValue<Map>();
+            Map map = GetGridMap(__instance);
             if (map == null) return;
             if (!c.Roofed(map)) return;
 
