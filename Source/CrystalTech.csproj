@@ -35,6 +35,10 @@
             <HintPath>..\..\萌螈杂货铺\Source\bin\Debug\UnityEngine.TextRenderingModule.dll</HintPath>
             <Private>False</Private>
         </Reference>
+        <Reference Include="UnityEngine.UnityWebRequestModule">
+            <HintPath>..\..\A Rimwold\rimref16\ref\net472\UnityEngine.UnityWebRequestModule.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
     </ItemGroup>
     
     <ItemGroup>
@@ -163,6 +167,7 @@
         <Copy SourceFiles="..\Languages\ChineseSimplified\DefInjected\ThoughtDef\ThoughtDefs_Transparent.xml" DestinationFiles="$(ModOutputDir)\Languages\ChineseSimplified\DefInjected\ThoughtDef\ThoughtDefs_Transparent.xml" />
         <Copy SourceFiles="..\Languages\ChineseSimplified\DefInjected\JobDef\Jobs_Crystal.xml" DestinationFiles="$(ModOutputDir)\Languages\ChineseSimplified\DefInjected\JobDef\Jobs_Crystal.xml" />
         <Copy SourceFiles="..\Languages\ChineseSimplified\Keyed\CrystalTech.xml" DestinationFiles="$(ModOutputDir)\Languages\ChineseSimplified\Keyed\CrystalTech.xml" />
+        <Copy SourceFiles="..\Languages\ChineseSimplified\Keyed\FestivalRedPacket_Keys.xml" DestinationFiles="$(ModOutputDir)\Languages\ChineseSimplified\Keyed\FestivalRedPacket_Keys.xml" />
         
         <Copy SourceFiles="..\Languages\English\DefInjected\ThingDef\ThingDefs_Transparent.xml" DestinationFiles="$(ModOutputDir)\Languages\English\DefInjected\ThingDef\ThingDefs_Transparent.xml" />
         <Copy SourceFiles="..\Languages\English\DefInjected\ThingDef\Apparel_Crystal.xml" DestinationFiles="$(ModOutputDir)\Languages\English\DefInjected\ThingDef\Apparel_Crystal.xml" />
@@ -174,6 +179,7 @@
         <Copy SourceFiles="..\Languages\English\DefInjected\ThoughtDef\ThoughtDefs_Transparent.xml" DestinationFiles="$(ModOutputDir)\Languages\English\DefInjected\ThoughtDef\ThoughtDefs_Transparent.xml" />
         <Copy SourceFiles="..\Languages\English\DefInjected\JobDef\Jobs_Crystal.xml" DestinationFiles="$(ModOutputDir)\Languages\English\DefInjected\JobDef\Jobs_Crystal.xml" />
         <Copy SourceFiles="..\Languages\English\Keyed\CrystalTech.xml" DestinationFiles="$(ModOutputDir)\Languages\English\Keyed\CrystalTech.xml" />
+        <Copy SourceFiles="..\Languages\English\Keyed\FestivalRedPacket_Keys.xml" DestinationFiles="$(ModOutputDir)\Languages\English\Keyed\FestivalRedPacket_Keys.xml" />
         
         <WriteLinesToFile File="$(ModOutputDir)\About\PublishedFileId.txt" Lines="$(SavedPublishedFileId)" Overwrite="true" Condition="'$(SavedPublishedFileId)' != ''" />
     </Target>
