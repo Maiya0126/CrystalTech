@@ -32,9 +32,28 @@ namespace CrystalTech
             return IsOurPoweredDef(thingDef);
         }
 
-        private static bool IsMarkedConflict(CompPower comp)
+        public static bool IsMarkedConflict(CompPower comp)
         {
             return comp != null && (ConflictConnectorComps.Contains(comp) || ConflictSkippedComps.Contains(comp));
+        }
+
+        public static bool HasAnyConflictMarker(Building building)
+        {
+            if (building == null) return false;
+            foreach (CompPower comp in building.GetComps<CompPower>())
+            {
+                if (IsMarkedConflict(comp)) return true;
+            }
+            return false;
+        }
+
+        public static void ClearBuildingConflicts(Building building)
+        {
+            if (building == null) return;
+            foreach (CompPower comp in building.GetComps<CompPower>())
+            {
+                ClearConflictComp(comp);
+            }
         }
 
         private static bool RawTransmitsPower(Building building)
@@ -190,9 +209,19 @@ namespace CrystalTech
             if (parentMap != null)
             {
                 parentMap.mapDrawer.MapMeshDirty(building.Position, MapMeshFlagDefOf.PowerGrid, true, false);
-                if (wasConnector && __instance == building.PowerComp && (mode != DestroyMode.WillReplace || building.BeingTransportedOnGravship))
+                if (mode != DestroyMode.WillReplace || building.BeingTransportedOnGravship)
                 {
-                    parentMap.powerNetManager.Notify_ConnectorDespawned(__instance);
+                    if (__instance.connectChildren != null)
+                    {
+                        for (int i = 0; i < __instance.connectChildren.Count; i++)
+                        {
+                            __instance.connectChildren[i].LostConnectParent();
+                        }
+                    }
+                    if (wasConnector && __instance == building.PowerComp)
+                    {
+                        parentMap.powerNetManager.Notify_ConnectorDespawned(__instance);
+                    }
                 }
             }
             return false;
@@ -202,6 +231,125 @@ namespace CrystalTech
     [HarmonyPatch(typeof(PowerNetManager), nameof(PowerNetManager.UpdatePowerNetsAndConnections_First))]
     public static class PowerNetManager_Update_PowerOverlapPatch
     {
+        private static void PruneStaleBuildings()
+        {
+            if (PowerOverlapUtility.KnownPoweredBuildings.Count == 0) return;
+            List<Building> stale = null;
+            foreach (Building building in PowerOverlapUtility.KnownPoweredBuildings)
+            {
+                bool isStale = building == null || building.Destroyed || !building.Spawned || building.Map == null || building.Map.Disposed;
+                if (!isStale) continue;
+                if (stale == null) stale = new List<Building>();
+                stale.Add(building);
+            }
+            if (stale == null) return;
+            for (int i = 0; i < stale.Count; i++)
+            {
+                Building building = stale[i];
+                if (building != null)
+                {
+                    PowerOverlapUtility.KnownPoweredBuildings.Remove(building);
+                    PowerOverlapUtility.ClearBuildingConflicts(building);
+                }
+                else
+                {
+                    PowerOverlapUtility.KnownPoweredBuildings.Remove(null);
+                }
+            }
+        }
+
+        private static void RestoreBuildingToTransmitter(Building building, Map map)
+        {
+            PowerOverlapUtility.ClearBuildingConflicts(building);
+            map.mapDrawer.MapMeshDirty(building.Position, MapMeshFlagDefOf.PowerGrid, true, false);
+            foreach (CompPower comp in building.GetComps<CompPower>())
+            {
+                if (comp == null || comp.Props == null || !comp.Props.transmitsPower) continue;
+                if (comp.connectChildren != null)
+                {
+                    PowerConnectionMaker.DisconnectAllFromTransmitterAndSetWantConnect(comp, map);
+                }
+                if (comp.connectParent != null)
+                {
+                    PowerConnectionMaker.DisconnectFromPowerNet(comp);
+                }
+                comp.ResetPowerVars();
+            }
+            foreach (CompPower comp in building.GetComps<CompPower>())
+            {
+                if (comp == null || comp.Props == null || !comp.Props.transmitsPower) continue;
+                map.powerNetManager.Notify_TransmitterSpawned(comp);
+                if (comp is CompPowerTrader trader && comp.Props.PowerConsumption < 0f && !building.IsBrokenDown() && FlickUtility.WantsToBeOn(building))
+                {
+                    trader.PowerOn = true;
+                }
+            }
+        }
+
+        private static void MigrateBuildingToConflictConnector(Building building, Map map)
+        {
+            CompPower primary = building.PowerComp;
+            map.mapDrawer.MapMeshDirty(building.Position, MapMeshFlagDefOf.PowerGrid, true, false);
+            foreach (CompPower comp in building.GetComps<CompPower>())
+            {
+                if (comp == null || comp.Props == null || !comp.Props.transmitsPower) continue;
+                if (comp == primary)
+                {
+                    PowerOverlapUtility.MarkConflictConnector(comp);
+                }
+                else
+                {
+                    PowerOverlapUtility.ConflictSkippedComps.Add(comp);
+                }
+            }
+            foreach (CompPower comp in building.GetComps<CompPower>())
+            {
+                if (comp == null || comp.Props == null || !comp.Props.transmitsPower) continue;
+                bool hasTransmitterState = comp.transNet != null || comp.connectChildren != null;
+                if (!hasTransmitterState) continue;
+                PowerConnectionMaker.DisconnectAllFromTransmitterAndSetWantConnect(comp, map);
+                PowerNet oldNet = comp.transNet;
+                map.powerNetManager.Notify_TransmitterDespawned(comp);
+                comp.ResetPowerVars();
+                if (oldNet != null && map.powerNetManager.AllNetsListForReading.Contains(oldNet))
+                {
+                    map.powerNetManager.DeletePowerNet(oldNet);
+                }
+            }
+            if (primary != null && primary.Props != null && primary.Props.transmitsPower && primary.connectParent == null)
+            {
+                map.powerNetManager.Notify_ConnectorWantsConnect(primary);
+            }
+        }
+
+        static void Prefix(PowerNetManager __instance)
+        {
+            Map map = __instance?.map;
+            if (map == null) return;
+            PruneStaleBuildings();
+            if (PowerOverlapUtility.KnownPoweredBuildings.Count == 0) return;
+
+            foreach (Building building in PowerOverlapUtility.KnownPoweredBuildings)
+            {
+                if (building == null || building.Destroyed || !building.Spawned || building.Map != map || building.def == null) continue;
+                if (!PowerOverlapUtility.IsOurPoweredDef(building.def)) continue;
+
+                CompPower powerComp = building.PowerComp;
+                if (powerComp == null || powerComp.Props == null) continue;
+
+                bool marked = PowerOverlapUtility.HasAnyConflictMarker(building);
+                bool hasOther = PowerOverlapUtility.HasOtherPowerTransmitter(building);
+                if (marked)
+                {
+                    if (hasOther) continue;
+                    RestoreBuildingToTransmitter(building, map);
+                    continue;
+                }
+                if (!hasOther) continue;
+                MigrateBuildingToConflictConnector(building, map);
+            }
+        }
+
         static void Postfix(PowerNetManager __instance)
         {
             Map map = __instance?.map;
@@ -209,20 +357,13 @@ namespace CrystalTech
 
             foreach (Building building in PowerOverlapUtility.KnownPoweredBuildings)
             {
-                if (building == null || !building.Spawned || building.Map != map || building.def == null) continue;
-                if (!PowerOverlapUtility.IsOurPoweredDef(building.def)) continue;
-
+                if (building == null || building.Destroyed || !building.Spawned || building.Map != map) continue;
                 CompPower powerComp = building.PowerComp;
                 if (powerComp == null || powerComp.Props == null || !powerComp.Props.transmitsPower) continue;
-                if (PowerOverlapUtility.ConflictConnectorComps.Contains(powerComp) || PowerOverlapUtility.ConflictSkippedComps.Contains(powerComp)) continue;
+                if (!PowerOverlapUtility.ConflictConnectorComps.Contains(powerComp)) continue;
+                if (powerComp.connectParent != null || powerComp.PowerNet != null) continue;
                 if (!PowerOverlapUtility.HasOtherPowerTransmitter(building)) continue;
-
-                PowerOverlapUtility.MarkConflictConnector(powerComp);
-                map.mapDrawer.MapMeshDirty(building.Position, MapMeshFlagDefOf.PowerGrid, true, false);
-                if (powerComp.connectParent == null && powerComp.PowerNet == null)
-                {
-                    PowerConnectionMaker.TryConnectToAnyPowerNet(powerComp, null);
-                }
+                PowerConnectionMaker.TryConnectToAnyPowerNet(powerComp, null);
             }
         }
     }
