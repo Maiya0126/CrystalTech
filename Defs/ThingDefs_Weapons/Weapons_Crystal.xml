@@ -37,7 +37,6 @@
     <burnableByRecipe>true</burnableByRecipe>
     <category>Item</category>
     <comps>
-      <li Class="CompProperties_Styleable" />
       <li Class="CompProperties_Glower">
         <glowRadius>2</glowRadius>
         <glowColor>(200,200,195,0)</glowColor>
@@ -171,7 +170,6 @@
     <burnableByRecipe>true</burnableByRecipe>
     <category>Item</category>
     <comps>
-      <li Class="CompProperties_Styleable" />
       <li Class="CompProperties_Glower">
         <glowRadius>2</glowRadius>
         <glowColor>(200,200,195,0)</glowColor>

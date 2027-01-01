@@ -748,7 +748,6 @@
       <li>
         <compClass>CompQuality</compClass>
       </li>
-      <li Class="CompProperties_Styleable"></li>
       <li Class="CompProperties_MeditationFocus">
         <statDef>MeditationFocusStrength</statDef>
         <focusTypes>
@@ -878,7 +877,6 @@
       <li>
         <compClass>CompQuality</compClass>
       </li>
-      <li Class="CompProperties_Styleable"></li>
       <li Class="CompProperties_MeditationFocus">
         <statDef>MeditationFocusStrength</statDef>
         <focusTypes>
@@ -1010,7 +1008,6 @@
       <li>
         <compClass>CompQuality</compClass>
       </li>
-      <li Class="CompProperties_Styleable"></li>
       <li Class="CompProperties_MeditationFocus">
         <statDef>MeditationFocusStrength</statDef>
         <focusTypes>
